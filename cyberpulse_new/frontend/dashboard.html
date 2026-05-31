@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — CyberPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="cyber-grid"></div>
+  <canvas id="particles"></canvas>
+
+  <nav class="nav">
+    <a href="index.html" class="brand"><div class="brand-logo"></div> CyberPulse</a>
+    <div class="nav-actions">
+      <button id="theme" class="theme-btn">🌗</button>
+      <div class="user-chip"><span class="dot"></span> <span id="user-name">user</span></div>
+      <a href="#" id="logout" class="btn btn-ghost btn-sm">Logout</a>
+    </div>
+  </nav>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-label">Navigation</div>
+      <a class="active" href="dashboard.html">
+        <span class="s-icon">📊</span> Dashboard
+      </a>
+      <a href="scanner.html">
+        <span class="s-icon">🛰️</span> Scanner
+      </a>
+      <a href="admin.html">
+        <span class="s-icon">🛡️</span> Admin
+      </a>
+      <a href="index.html">
+        <span class="s-icon">🏠</span> Home
+      </a>
+    </aside>
+
+    <main class="app-main">
+      <div class="app-header">
+        <h1>Mission Control</h1>
+        <a href="scanner.html" class="btn btn-sm">⚡ New scan</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="glass glow kpi">
+          <div class="kpi-header">
+            <h4>Total Scans</h4>
+            <div class="ico">📁</div>
+          </div>
+          <b id="kpi-total">0</b>
+          <div class="kpi-trend muted">All time</div>
+        </div>
+        <div class="glass glow kpi safe">
+          <div class="kpi-header">
+            <h4>Safe Files</h4>
+            <div class="ico">✅</div>
+          </div>
+          <b id="kpi-safe">0</b>
+          <div class="kpi-trend muted">No threats found</div>
+        </div>
+        <div class="glass glow kpi warn">
+          <div class="kpi-header">
+            <h4>Threats Detected</h4>
+            <div class="ico">⚠️</div>
+          </div>
+          <b id="kpi-threats">0</b>
+          <div class="kpi-trend muted">Flagged for review</div>
+        </div>
+        <div class="glass glow kpi danger">
+          <div class="kpi-header">
+            <h4>Critical Threats</h4>
+            <div class="ico">☠️</div>
+          </div>
+          <b id="kpi-critical">0</b>
+          <div class="kpi-trend muted">Immediate action</div>
+        </div>
+      </div>
+
+      <div class="panels">
+        <div class="glass glow panel">
+          <h3>Recent Scans <span class="tag">Last 10</span></h3>
+          <table class="cyber">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Size</th>
+                <th>Level</th>
+                <th>Score</th>
+                <th>When</th>
+              </tr>
+            </thead>
+            <tbody id="recent-body"></tbody>
+          </table>
+        </div>
+
+        <div class="glass glow panel">
+          <h3>Threat Analytics <span class="tag">7-day</span></h3>
+          <div id="chart" class="chart"></div>
+          <div style="margin-top:28px; position:relative">
+            <div id="donut" class="donut"></div>
+            <div id="donut-center" class="donut-center"></div>
+            <div class="donut-legend">
+              <span><i style="background:var(--safe)"></i>Safe</span>
+              <span><i style="background:var(--warn)"></i>Medium</span>
+              <span><i style="background:var(--danger)"></i>Dangerous</span>
+              <span><i style="background:var(--critical)"></i>Critical</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass glow panel" style="margin-top:16px">
+        <h3>Live Activity Feed <span class="tag">Real-time</span></h3>
+        <div id="feed" class="feed">
+          <div class="feed-item muted"><span>Waiting for live events…</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js" onerror="window.io=function(){return{on:function(){}}}"></script>
+  <script src="js/api.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

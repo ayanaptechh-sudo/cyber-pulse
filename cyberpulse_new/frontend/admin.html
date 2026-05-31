@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — CyberPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="cyber-grid"></div>
+  <canvas id="particles"></canvas>
+
+  <nav class="nav">
+    <a href="index.html" class="brand"><div class="brand-logo"></div> CyberPulse</a>
+    <div class="nav-actions">
+      <button id="theme" class="theme-btn">🌗</button>
+      <div class="user-chip"><span class="dot"></span> <span id="user-name">admin</span></div>
+      <a href="#" id="logout" class="btn btn-ghost btn-sm">Logout</a>
+    </div>
+  </nav>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-label">Navigation</div>
+      <a href="dashboard.html">
+        <span class="s-icon">📊</span> Dashboard
+      </a>
+      <a href="scanner.html">
+        <span class="s-icon">🛰️</span> Scanner
+      </a>
+      <a class="active" href="admin.html">
+        <span class="s-icon">🛡️</span> Admin
+      </a>
+      <a href="index.html">
+        <span class="s-icon">🏠</span> Home
+      </a>
+    </aside>
+
+    <main class="app-main">
+      <div class="app-header">
+        <h1>Admin Control Center</h1>
+        <div class="hero-badge" style="margin-bottom:0">
+          <span class="badge-dot"></span>
+          Admin access only
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="glass glow kpi">
+          <div class="kpi-header">
+            <h4>Total Users</h4>
+            <div class="ico">👥</div>
+          </div>
+          <b id="s-users">0</b>
+          <div class="kpi-trend muted">Registered accounts</div>
+        </div>
+        <div class="glass glow kpi">
+          <div class="kpi-header">
+            <h4>Total Scans</h4>
+            <div class="ico">📁</div>
+          </div>
+          <b id="s-scans">0</b>
+          <div class="kpi-trend muted">All users combined</div>
+        </div>
+        <div class="glass glow kpi warn">
+          <div class="kpi-header">
+            <h4>Threats Found</h4>
+            <div class="ico">⚠️</div>
+          </div>
+          <b id="s-threats">0</b>
+          <div class="kpi-trend muted">Across all scans</div>
+        </div>
+        <div class="glass glow kpi danger">
+          <div class="kpi-header">
+            <h4>Critical</h4>
+            <div class="ico">☠️</div>
+          </div>
+          <b id="s-critical">0</b>
+          <div class="kpi-trend muted">High severity</div>
+        </div>
+      </div>
+
+      <div class="glass glow panel" style="margin-bottom:16px">
+        <h3>User Management <span class="tag">All accounts</span></h3>
+        <table class="cyber">
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Joined</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-body"></tbody>
+        </table>
+      </div>
+
+      <div class="glass glow panel">
+        <h3>All Scans <span class="tag">Global log</span></h3>
+        <table class="cyber">
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>User</th>
+              <th>Level</th>
+              <th>Score</th>
+              <th>When</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="scans-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

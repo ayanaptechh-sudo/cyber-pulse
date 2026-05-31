@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scanner — CyberPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="cyber-grid"></div>
+  <canvas id="particles"></canvas>
+
+  <nav class="nav">
+    <a href="index.html" class="brand"><div class="brand-logo"></div> CyberPulse</a>
+    <div class="nav-actions">
+      <button id="theme" class="theme-btn">🌗</button>
+      <div class="user-chip"><span class="dot"></span> <span id="user-name">user</span></div>
+      <a href="#" id="logout" class="btn btn-ghost btn-sm">Logout</a>
+    </div>
+  </nav>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-label">Navigation</div>
+      <a href="dashboard.html">
+        <span class="s-icon">📊</span> Dashboard
+      </a>
+      <a class="active" href="scanner.html">
+        <span class="s-icon">🛰️</span> Scanner
+      </a>
+      <a href="admin.html">
+        <span class="s-icon">🛡️</span> Admin
+      </a>
+      <a href="index.html">
+        <span class="s-icon">🏠</span> Home
+      </a>
+    </aside>
+
+    <main class="app-main">
+      <div class="app-header">
+        <h1>File Scanner</h1>
+        <span class="muted" style="font-size:13px">Accepted: .exe .zip .apk .pdf .js .py .docx .bat .dll .txt .png .jpg</span>
+      </div>
+
+      <div class="glass glow" style="padding:28px">
+        <div id="drop" class="drop-zone">
+          <div class="upload-ico">⬆</div>
+          <h3>Drop your file here or click to browse</h3>
+          <p>Max 100 MB · End-to-end inspected · File deleted after scan</p>
+          <input id="file" type="file" hidden accept=".exe,.zip,.apk,.pdf,.js,.py,.docx,.bat,.dll,.txt,.png,.jpg,.jpeg" />
+        </div>
+
+        <div class="scanning-area">
+          <div>
+            <div id="progress" class="progress"><div></div></div>
+            <div id="log" class="log">
+              <div class="line muted">> Awaiting file…</div>
+            </div>
+          </div>
+          <div id="radar-box" class="hidden glass glow" style="padding:20px; display:grid; place-items:center; border-radius:16px">
+            <div class="radar"></div>
+            <div class="muted center" style="margin-top:10px; font-size:11px; letter-spacing:2px; text-transform:uppercase; font-family:'JetBrains Mono',monospace">Scanning · AI Engine Active</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="result" class="glass glow result hidden"></div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/scanner.js"></script>
+</body>
+</html>
